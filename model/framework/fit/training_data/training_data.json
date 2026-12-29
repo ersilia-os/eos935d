@@ -1,0 +1,61 @@
+{
+  "eos_id": "eos935d",
+  "slug": "meta-trans",
+  "task": "Sampling",
+  "subtask": "Generation",
+  "status": "partial",
+  "caveat": "Each row is one parent molecule and one of its human metabolites, so parents repeat. Five of the six networks were also trained on rewritten copies, which are not stored. The authors' own list of patent reactions was never published, so the source is linked. Not for commercial use.",
+  "licence_note": "The authors' repository has a BSD licence, but the pairs come from databases with their own terms. DrugBank is CC BY-NC 4.0, so the whole file is marked non-commercial. The terms of MetaCyc, HMDB and Recon3D were not established. Licence values are copied from the October record.",
+  "label_origin": "measured",
+  "negatives": "none",
+  "training_subset": "train_split",
+  "n_trained": 11414,
+  "data_match": "exact",
+  "libraries": [
+    {
+      "name": "metatrans-human-metabolism",
+      "status": "stored",
+      "dataset_role": "fine-tuning",
+      "dataset": "MetaTrans pairs of parent molecule and human metabolite, from DrugBank 5.1.5, HMDB 4.0, HumanCyc (MetaCyc 23.0), Recon3D 3.01, MetXBioDB and the SyGMa rules",
+      "file": "data/metabolite_pairs.csv",
+      "n_rows": 11414,
+      "label_type": "none",
+      "label_rule": "SMILES of a metabolite formed from the parent molecule in one enzymatic step in humans",
+      "n_unparseable_smiles": 0,
+      "source": "https://raw.githubusercontent.com/KavrakiLab/MetaTrans/30d88639da9e0b9e8db9b7686ca19f2d24261c34/datasets/train/source_train.txt",
+      "source_key": "source_train.txt (column smiles) and target_train.txt (column metabolite), line by line, without the spaces between tokens",
+      "dataset_url": "https://github.com/KavrakiLab/MetaTrans/tree/30d88639da9e0b9e8db9b7686ca19f2d24261c34/datasets",
+      "data_license": "CC-BY-NC-4.0",
+      "data_license_source": "https://go.drugbank.com/releases/latest#open-data",
+      "data_license_basis": "database-terms",
+      "reason": "All six networks were fine-tuned on these pairs; this is what makes them predict metabolites.",
+      "evidence": "All 11,414 rows equal the authors' two training files, in order. The settings saved in the six shipped files name the fine-tuning data (data_metabolic_novalid_RECON, with folders noaugm, augm_ran, augm_can and augm_can_x3) and match Table S1 of the supplement of 10.1039/D0SC02639E (PMC8162519), except the batch size of three. Table S2 gives 5,851 training and 100 validation parents; the files have 5,852 and 100. The shipped files have the sizes of the authors' files and the same bytes in four samples of 1 MB each.",
+      "confidence": "high",
+      "note": "The rows have 5,852 different parent molecules. model_2.pt was trained on these rows as they are. The other five also saw randomised SMILES of the same molecules, made by the authors and not published. The paper gives about 11,670 pairs, which is these rows and the 251 validation pairs (100 parents) that were used to choose the settings. The test set has 84 drugs, none of them in this file. Sources by share of pairs: Recon3D 30.1%, HMDB 23.6%, DrugBank 20.2%, MetaCyc 19.5%, MetXBioDB 6.1%, SyGMa 0.6%. Some pairs were made from general reaction patterns, not observed."
+    },
+    {
+      "name": "uspto-lowe-single-product",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "Chemical reactions from US patents, 1976 to September 2016 (Lowe): single-product reactions without repeats, about 900,000 for training",
+      "label_type": "none",
+      "label_rule": "SMILES of the product of the reaction",
+      "reason_code": "not_released",
+      "reason": "The authors did not publish their list, so the link goes to the full collection. A similar list, made for the Molecular Transformer, is public but is not the one used.",
+      "dataset_url": "https://figshare.com/articles/dataset/Chemical_reactions_from_US_patents_1976-Sep2016_/5104873",
+      "data_license": "CC0-1.0",
+      "data_license_source": "https://api.datacite.org/dois/10.6084/m9.figshare.5104873.v1",
+      "data_license_basis": "deposit-metadata",
+      "evidence": "PMC8162519, section 2.1.1. The token counts saved in all six shipped files (56,113,902 in the reactants and 37,913,545 in the products) differ from those of the Molecular Transformer training file STEREO_separated (64,420,157 and 37,560,618; 902,581 reactions). Its paper (PMC6053976) gives the figshare address.",
+      "confidence": "medium",
+      "note": "The shipped files counted 910,620 separators between reactants and reagents, so probably that many reactions. The six networks start from three pretrained ones. According to Table S1, the one behind model_1.pt saw extra copies with only the reactant SMILES randomised, and the other two saw copies with both sides randomised.",
+      "training_subset": "none",
+      "data_match": "none"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest and provenance tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-29"
+  }
+}
